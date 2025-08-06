@@ -1,0 +1,33 @@
+2025-08-06 05:09:53,601 - __main__ - INFO - 開始執行機器學習流程
+2025-08-06 05:09:53,601 - __main__ - INFO - 場景目錄: /home/kenny/UAV_CSI/project_test/geo2sigmap/examples/scenes/Taipei_WestGate
+2025-08-06 05:09:53,601 - __main__ - INFO - 配置類型: urban_512
+2025-08-06 05:09:53,601 - __main__ - INFO - 瓦片大小: 512m
+2025-08-06 05:09:53,601 - __main__ - INFO - 解析度: 128px
+2025-08-06 05:09:53,601 - __main__ - INFO - === 步驟 1: Sionna GT 生成 ===
+2025-08-06 05:09:53,601 - modules.sionna_gt - INFO - 開始生成 Ground Truth...
+2025-08-06 05:09:53,793 - modules.sionna_gt - INFO - Sionna 場景配置完成
+2025-08-06 05:09:54,076 - modules.sionna_gt - INFO - Ground Truth 已儲存至 /home/kenny/UAV_CSI/project_test/geo2sigmap/examples/scenes/Taipei_WestGate
+2025-08-06 05:09:54,077 - modules.sionna_gt - INFO - Path Gain 範圍: -120.00 ~ -76.14 dB
+2025-08-06 05:09:54,077 - modules.sionna_gt - INFO - RSRP 範圍: -60.00 ~ -16.14 dBm
+2025-08-06 05:09:54,077 - __main__ - INFO - Sionna GT 生成完成
+2025-08-06 05:09:54,077 - __main__ - INFO - === 步驟 2: 資料預處理 ===
+2025-08-06 05:09:54,077 - modules.data_processor - INFO - 開始處理數據...
+2025-08-06 05:09:54,077 - modules.data_processor - WARNING - 水體遮罩不存在，使用零遮罩
+2025-08-06 05:09:54,077 - modules.data_processor - INFO - 建物圖: (129, 129), 高度範圍: 0.0~21.0m
+2025-08-06 05:09:54,077 - modules.data_processor - INFO - 水體遮罩: (129, 129), 水體像素數: 0
+2025-08-06 05:09:54,077 - modules.data_processor - INFO - TX 通道: (128, 128), 峰值: 100.0
+2025-08-06 05:09:54,118 - modules.data_processor - INFO - UMa 先驗: (128, 128), 範圍: -125.1~-102.3 dB
+2025-08-06 05:09:54,118 - modules.data_processor - INFO - 建物標準化: mean=14.9, std=3.2
+2025-08-06 05:09:54,118 - modules.data_processor - INFO - 稀疏量測: 150 點, 覆蓋率: 0.91%
+2025-08-06 05:09:54,118 - __main__ - ERROR - 資料預處理失敗: all input arrays must have the same shape
+2025-08-06 05:09:54,119 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/kenny/UAV_CSI/project_test/ml_pipeline/scripts/run_full_pipeline.py", line 78, in run_data_processing
+    data_dict = processor.process_all_data()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kenny/UAV_CSI/project_test/ml_pipeline/modules/data_processor.py", line 222, in process_all_data
+    inputs_1st = np.stack([Bz, TX, UMa], axis=0)  # (3, 128, 128)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kenny/UAV_CSI/.venv/lib/python3.11/site-packages/numpy/core/shape_base.py", line 449, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+
