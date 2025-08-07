@@ -1,0 +1,29 @@
+# Model weights and checkpoints
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.hdf5
+
+# Large data files
+examples/scenes/*/*.pth
+examples/scenes/*/*.pt
+
+# Cache directories
+examples/cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
