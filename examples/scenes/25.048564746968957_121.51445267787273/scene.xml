@@ -1,0 +1,1098 @@
+<?xml version="1.0" ?>
+<scene version="2.1.0">
+    <default name="spp" value="4096"/>
+    <default name="resx" value="1024"/>
+    <default name="resy" value="768"/>
+    <integrator type="path">
+        <integer name="max_depth" value="12"/>
+    </integrator>
+    <bsdf type="twosided" id="mat-itu_concrete">
+        <bsdf type="diffuse">
+            <rgb value="0.539479 0.539479 0.53948" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <bsdf type="twosided" id="mat-itu_marble">
+        <bsdf type="diffuse">
+            <rgb value="0.701101 0.644479 0.48515" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <bsdf type="twosided" id="mat-itu_metal">
+        <bsdf type="diffuse">
+            <rgb value="0.219526 0.219526 0.254152" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <bsdf type="twosided" id="mat-itu_wood">
+        <bsdf type="diffuse">
+            <rgb value="0.043 0.58 0.184" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <bsdf type="twosided" id="mat-itu_wet_ground">
+        <bsdf type="diffuse">
+            <rgb value="0.91 0.569 0.055" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <bsdf type="twosided" id="mat-water">
+        <bsdf type="diffuse">
+            <rgb value="0.0 0.4 0.8" name="reflectance"/>
+        </bsdf>
+    </bsdf>
+    <emitter type="constant" id="World">
+        <rgb value="1.000000 1.000000 1.000000" name="radiance"/>
+    </emitter>
+    <sensor type="perspective" id="Camera">
+        <string name="fov_axis" value="x"/>
+        <float name="fov" value="42.854885"/>
+        <float name="principal_point_offset_x" value="0.000000"/>
+        <float name="principal_point_offset_y" value="-0.000000"/>
+        <float name="near_clip" value="0.100000"/>
+        <float name="far_clip" value="10000.000000"/>
+        <transform name="to_world">
+            <rotate x="1" angle="0"/>
+            <rotate y="1" angle="0"/>
+            <rotate z="1" angle="-90"/>
+            <translate value="0 0 100"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sample_count" value="$spp"/>
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="$resx"/>
+            <integer name="height" value="$resy"/>
+        </film>
+    </sensor>
+    <shape type="ply" id="mesh-ground">
+        <string name="filename" value="mesh/ground.ply"/>
+        <ref id="mat-itu_wet_ground" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_1">
+        <string name="filename" value="mesh/building_1.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_2">
+        <string name="filename" value="mesh/building_2.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_3">
+        <string name="filename" value="mesh/building_3.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_4">
+        <string name="filename" value="mesh/building_4.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_5">
+        <string name="filename" value="mesh/building_5.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_6">
+        <string name="filename" value="mesh/building_6.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_7">
+        <string name="filename" value="mesh/building_7.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_8">
+        <string name="filename" value="mesh/building_8.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_9">
+        <string name="filename" value="mesh/building_9.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_10">
+        <string name="filename" value="mesh/building_10.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_11">
+        <string name="filename" value="mesh/building_11.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_12">
+        <string name="filename" value="mesh/building_12.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_13">
+        <string name="filename" value="mesh/building_13.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_14">
+        <string name="filename" value="mesh/building_14.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_15">
+        <string name="filename" value="mesh/building_15.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_16">
+        <string name="filename" value="mesh/building_16.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_17">
+        <string name="filename" value="mesh/building_17.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_18">
+        <string name="filename" value="mesh/building_18.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_19">
+        <string name="filename" value="mesh/building_19.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_20">
+        <string name="filename" value="mesh/building_20.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_21">
+        <string name="filename" value="mesh/building_21.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_22">
+        <string name="filename" value="mesh/building_22.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_23">
+        <string name="filename" value="mesh/building_23.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_24">
+        <string name="filename" value="mesh/building_24.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_25">
+        <string name="filename" value="mesh/building_25.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_26">
+        <string name="filename" value="mesh/building_26.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_27">
+        <string name="filename" value="mesh/building_27.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_28">
+        <string name="filename" value="mesh/building_28.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_29">
+        <string name="filename" value="mesh/building_29.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_30">
+        <string name="filename" value="mesh/building_30.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_31">
+        <string name="filename" value="mesh/building_31.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_32">
+        <string name="filename" value="mesh/building_32.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_33">
+        <string name="filename" value="mesh/building_33.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_34">
+        <string name="filename" value="mesh/building_34.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_35">
+        <string name="filename" value="mesh/building_35.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_36">
+        <string name="filename" value="mesh/building_36.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_37">
+        <string name="filename" value="mesh/building_37.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_38">
+        <string name="filename" value="mesh/building_38.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_39">
+        <string name="filename" value="mesh/building_39.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_40">
+        <string name="filename" value="mesh/building_40.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_41">
+        <string name="filename" value="mesh/building_41.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_42">
+        <string name="filename" value="mesh/building_42.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_43">
+        <string name="filename" value="mesh/building_43.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_44">
+        <string name="filename" value="mesh/building_44.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_45">
+        <string name="filename" value="mesh/building_45.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_46">
+        <string name="filename" value="mesh/building_46.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_47">
+        <string name="filename" value="mesh/building_47.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_48">
+        <string name="filename" value="mesh/building_48.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_49">
+        <string name="filename" value="mesh/building_49.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_50">
+        <string name="filename" value="mesh/building_50.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_51">
+        <string name="filename" value="mesh/building_51.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_52">
+        <string name="filename" value="mesh/building_52.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_53">
+        <string name="filename" value="mesh/building_53.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_54">
+        <string name="filename" value="mesh/building_54.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_55">
+        <string name="filename" value="mesh/building_55.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_56">
+        <string name="filename" value="mesh/building_56.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_57">
+        <string name="filename" value="mesh/building_57.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_58">
+        <string name="filename" value="mesh/building_58.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_59">
+        <string name="filename" value="mesh/building_59.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_60">
+        <string name="filename" value="mesh/building_60.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_61">
+        <string name="filename" value="mesh/building_61.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_62">
+        <string name="filename" value="mesh/building_62.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_63">
+        <string name="filename" value="mesh/building_63.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_64">
+        <string name="filename" value="mesh/building_64.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_65">
+        <string name="filename" value="mesh/building_65.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_66">
+        <string name="filename" value="mesh/building_66.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_67">
+        <string name="filename" value="mesh/building_67.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_68">
+        <string name="filename" value="mesh/building_68.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_69">
+        <string name="filename" value="mesh/building_69.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_70">
+        <string name="filename" value="mesh/building_70.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_71">
+        <string name="filename" value="mesh/building_71.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_72">
+        <string name="filename" value="mesh/building_72.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_73">
+        <string name="filename" value="mesh/building_73.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_74">
+        <string name="filename" value="mesh/building_74.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_75">
+        <string name="filename" value="mesh/building_75.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_76">
+        <string name="filename" value="mesh/building_76.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_77">
+        <string name="filename" value="mesh/building_77.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_78">
+        <string name="filename" value="mesh/building_78.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_79">
+        <string name="filename" value="mesh/building_79.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_80">
+        <string name="filename" value="mesh/building_80.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_81">
+        <string name="filename" value="mesh/building_81.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_82">
+        <string name="filename" value="mesh/building_82.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_83">
+        <string name="filename" value="mesh/building_83.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_84">
+        <string name="filename" value="mesh/building_84.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_85">
+        <string name="filename" value="mesh/building_85.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_86">
+        <string name="filename" value="mesh/building_86.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_87">
+        <string name="filename" value="mesh/building_87.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_88">
+        <string name="filename" value="mesh/building_88.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_89">
+        <string name="filename" value="mesh/building_89.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_90">
+        <string name="filename" value="mesh/building_90.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_91">
+        <string name="filename" value="mesh/building_91.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_92">
+        <string name="filename" value="mesh/building_92.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_93">
+        <string name="filename" value="mesh/building_93.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_94">
+        <string name="filename" value="mesh/building_94.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_95">
+        <string name="filename" value="mesh/building_95.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_96">
+        <string name="filename" value="mesh/building_96.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_97">
+        <string name="filename" value="mesh/building_97.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_98">
+        <string name="filename" value="mesh/building_98.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_99">
+        <string name="filename" value="mesh/building_99.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_100">
+        <string name="filename" value="mesh/building_100.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_101">
+        <string name="filename" value="mesh/building_101.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_102">
+        <string name="filename" value="mesh/building_102.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_103">
+        <string name="filename" value="mesh/building_103.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_104">
+        <string name="filename" value="mesh/building_104.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_105">
+        <string name="filename" value="mesh/building_105.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_106">
+        <string name="filename" value="mesh/building_106.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_107">
+        <string name="filename" value="mesh/building_107.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_108">
+        <string name="filename" value="mesh/building_108.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_109">
+        <string name="filename" value="mesh/building_109.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_110">
+        <string name="filename" value="mesh/building_110.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_111">
+        <string name="filename" value="mesh/building_111.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_112">
+        <string name="filename" value="mesh/building_112.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_113">
+        <string name="filename" value="mesh/building_113.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_114">
+        <string name="filename" value="mesh/building_114.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_115">
+        <string name="filename" value="mesh/building_115.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_116">
+        <string name="filename" value="mesh/building_116.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_117">
+        <string name="filename" value="mesh/building_117.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_118">
+        <string name="filename" value="mesh/building_118.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_119">
+        <string name="filename" value="mesh/building_119.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_120">
+        <string name="filename" value="mesh/building_120.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_121">
+        <string name="filename" value="mesh/building_121.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_122">
+        <string name="filename" value="mesh/building_122.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_123">
+        <string name="filename" value="mesh/building_123.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_124">
+        <string name="filename" value="mesh/building_124.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_125">
+        <string name="filename" value="mesh/building_125.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_126">
+        <string name="filename" value="mesh/building_126.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_127">
+        <string name="filename" value="mesh/building_127.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_128">
+        <string name="filename" value="mesh/building_128.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_129">
+        <string name="filename" value="mesh/building_129.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_130">
+        <string name="filename" value="mesh/building_130.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_131">
+        <string name="filename" value="mesh/building_131.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_132">
+        <string name="filename" value="mesh/building_132.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_133">
+        <string name="filename" value="mesh/building_133.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_134">
+        <string name="filename" value="mesh/building_134.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_135">
+        <string name="filename" value="mesh/building_135.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_136">
+        <string name="filename" value="mesh/building_136.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_137">
+        <string name="filename" value="mesh/building_137.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_138">
+        <string name="filename" value="mesh/building_138.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_139">
+        <string name="filename" value="mesh/building_139.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_140">
+        <string name="filename" value="mesh/building_140.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_141">
+        <string name="filename" value="mesh/building_141.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_142">
+        <string name="filename" value="mesh/building_142.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_143">
+        <string name="filename" value="mesh/building_143.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_144">
+        <string name="filename" value="mesh/building_144.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_145">
+        <string name="filename" value="mesh/building_145.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_146">
+        <string name="filename" value="mesh/building_146.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_147">
+        <string name="filename" value="mesh/building_147.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_148">
+        <string name="filename" value="mesh/building_148.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_149">
+        <string name="filename" value="mesh/building_149.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_150">
+        <string name="filename" value="mesh/building_150.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_151">
+        <string name="filename" value="mesh/building_151.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_152">
+        <string name="filename" value="mesh/building_152.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_153">
+        <string name="filename" value="mesh/building_153.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_154">
+        <string name="filename" value="mesh/building_154.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_155">
+        <string name="filename" value="mesh/building_155.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_156">
+        <string name="filename" value="mesh/building_156.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_157">
+        <string name="filename" value="mesh/building_157.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_158">
+        <string name="filename" value="mesh/building_158.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_159">
+        <string name="filename" value="mesh/building_159.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_160">
+        <string name="filename" value="mesh/building_160.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_161">
+        <string name="filename" value="mesh/building_161.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_162">
+        <string name="filename" value="mesh/building_162.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_163">
+        <string name="filename" value="mesh/building_163.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_164">
+        <string name="filename" value="mesh/building_164.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_165">
+        <string name="filename" value="mesh/building_165.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_166">
+        <string name="filename" value="mesh/building_166.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_167">
+        <string name="filename" value="mesh/building_167.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_168">
+        <string name="filename" value="mesh/building_168.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_169">
+        <string name="filename" value="mesh/building_169.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_170">
+        <string name="filename" value="mesh/building_170.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_171">
+        <string name="filename" value="mesh/building_171.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_172">
+        <string name="filename" value="mesh/building_172.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_173">
+        <string name="filename" value="mesh/building_173.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_174">
+        <string name="filename" value="mesh/building_174.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_175">
+        <string name="filename" value="mesh/building_175.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_176">
+        <string name="filename" value="mesh/building_176.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_177">
+        <string name="filename" value="mesh/building_177.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_178">
+        <string name="filename" value="mesh/building_178.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_179">
+        <string name="filename" value="mesh/building_179.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_180">
+        <string name="filename" value="mesh/building_180.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_181">
+        <string name="filename" value="mesh/building_181.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_182">
+        <string name="filename" value="mesh/building_182.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_183">
+        <string name="filename" value="mesh/building_183.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_184">
+        <string name="filename" value="mesh/building_184.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_185">
+        <string name="filename" value="mesh/building_185.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_186">
+        <string name="filename" value="mesh/building_186.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_187">
+        <string name="filename" value="mesh/building_187.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_188">
+        <string name="filename" value="mesh/building_188.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_189">
+        <string name="filename" value="mesh/building_189.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_190">
+        <string name="filename" value="mesh/building_190.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_191">
+        <string name="filename" value="mesh/building_191.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_192">
+        <string name="filename" value="mesh/building_192.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_193">
+        <string name="filename" value="mesh/building_193.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_194">
+        <string name="filename" value="mesh/building_194.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_195">
+        <string name="filename" value="mesh/building_195.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_196">
+        <string name="filename" value="mesh/building_196.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_197">
+        <string name="filename" value="mesh/building_197.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_198">
+        <string name="filename" value="mesh/building_198.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_199">
+        <string name="filename" value="mesh/building_199.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_200">
+        <string name="filename" value="mesh/building_200.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_201">
+        <string name="filename" value="mesh/building_201.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_202">
+        <string name="filename" value="mesh/building_202.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_203">
+        <string name="filename" value="mesh/building_203.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_204">
+        <string name="filename" value="mesh/building_204.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_205">
+        <string name="filename" value="mesh/building_205.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+    <shape type="ply" id="mesh-building_206">
+        <string name="filename" value="mesh/building_206.ply"/>
+        <ref id="mat-itu_marble" name="bsdf"/>
+        <boolean name="face_normals" value="true"/>
+    </shape>
+</scene>
