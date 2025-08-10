@@ -1,0 +1,14 @@
+{
+  "rmse_1st": 18.912899017333984,
+  "rmse_2nd": 77.4751968383789,
+  "improvement": -58.56229782104492,
+  "improvement_percent": -309.6421007026559,
+  "level": "Poor",
+  "message": "\u9700\u8981\u6aa2\u67e5\u6578\u64da\u8655\u7406\u548c\u6a21\u578b\u67b6\u69cb",
+  "suggestions": [
+    "2nd U-Net \u6539\u5584\u6709\u9650\uff0c\u5efa\u8b70\uff1a",
+    "  - \u589e\u52a0\u7a00\u758f\u9ede\u6b0a\u91cd",
+    "  - \u6aa2\u67e5\u7a00\u758f\u91cf\u6e2c\u8cea\u91cf",
+    "  - \u589e\u52a0\u8a13\u7df4\u8f2a\u6578"
+  ]
+}

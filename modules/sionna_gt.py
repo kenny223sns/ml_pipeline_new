@@ -91,11 +91,11 @@ class SionnaGTGenerator:
         # 生成 Radio Map
         rm = rm_solver(
             self.scene,
-            max_depth=rm_config.get('max_depth', 5),
+            max_depth=rm_config.get('max_depth', 10),
             samples_per_tx=rm_config.get('samples_per_tx', 10**7),
-            cell_size=rm_config.get('cell_size', (32, 32)),
+            cell_size=rm_config.get('cell_size', (2, 2)),
             center=rm_config.get('center', [0, 0, 1.5]),
-            size=rm_config.get('size', [4096, 4096]),
+            size=rm_config.get('size', [512, 512]),
             orientation=rm_config.get('orientation', [0, 0, 0]),
             refraction=False,
             diffuse_reflection=True
@@ -162,7 +162,7 @@ class SionnaGTGenerator:
         }
 
 
-def create_default_sionna_config(tile_size=4096, resolution=128):
+def create_default_sionna_config(tile_size=512, resolution=128):
     """
     創建默認的 Sionna 配置
     

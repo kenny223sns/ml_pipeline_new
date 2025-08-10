@@ -13,7 +13,7 @@ import logging
 import matplotlib.pyplot as plt
 
 # 添加 geo2sigmap 到路徑
-project_root = Path(__file__).parent.parent.parent / "geo2sigmap" / "src"
+project_root = Path(__file__).parent.parent  # ml_pipeline 目錄
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
@@ -51,19 +51,37 @@ class DataProcessor:
         if not building_path.exists():
             raise FileNotFoundError(f"建物圖不存在: {building_path}")
         
-        B_full = np.load(building_path)  # (4096, 4096)
+        B_full = np.load(building_path)
         
         # 載入水體遮罩
         water_path = self.scene_dir / "2D_Water_Mask.npy"
         if water_path.exists():
-            W_full = np.load(water_path)  # (4096, 4096)
+            W_full = np.load(water_path)
         else:
             self.logger.warning("水體遮罩不存在，使用零遮罩")
             W_full = np.zeros_like(B_full)
         
-        # 下採樣
-        B = B_full[::self.ds_factor, ::self.ds_factor].astype(np.float32)
-        W = (W_full[::self.ds_factor, ::self.ds_factor] > 0).astype(np.float32)
+        # 檢查是否需要下採樣
+        if B_full.shape[0] == self.resolution:
+            # 建物圖已經是目標解析度
+            B = B_full.astype(np.float32)
+            actual_ds_factor = 1
+        else:
+            # 需要下採樣建物圖
+            B = B_full[::self.ds_factor, ::self.ds_factor].astype(np.float32)
+            actual_ds_factor = self.ds_factor
+        
+        # 處理水體遮罩，確保與建物圖大小一致
+        if W_full.shape[0] == self.resolution:
+            # 水體遮罩已經是目標解析度
+            W = (W_full > 0).astype(np.float32)
+        else:
+            # 需要下採樣水體遮罩
+            w_ds_factor = W_full.shape[0] // self.resolution
+            W = (W_full[::w_ds_factor, ::w_ds_factor] > 0).astype(np.float32)
+        
+        # 更新實際使用的下採樣因子
+        self.actual_ds_factor = actual_ds_factor
         
         self.logger.info(f"建物圖: {B.shape}, 高度範圍: {B.min():.1f}~{B.max():.1f}m")
         self.logger.info(f"水體遮罩: {W.shape}, 水體像素數: {int(W.sum())}")
@@ -107,7 +125,7 @@ class DataProcessor:
         tx_xy_pix = tx_config.get('position_pixel', (self.resolution//2, self.resolution//2))
         
         # 計算最大距離
-        max_dist = int(np.hypot(self.resolution * self.ds_factor, self.resolution * self.ds_factor))
+        max_dist = int(np.hypot(self.resolution * self.actual_ds_factor, self.resolution * self.actual_ds_factor))
         dist = np.arange(0, max_dist + 1000, 1)
         
         # 計算路徑損失
@@ -119,8 +137,8 @@ class DataProcessor:
         for r in range(self.resolution):
             for c in range(self.resolution):
                 # 計算距離（考慮實際解析度）
-                d = int(np.hypot((tx_xy_pix[1] - r) * self.ds_factor, 
-                               (tx_xy_pix[0] - c) * self.ds_factor))
+                d = int(np.hypot((tx_xy_pix[1] - r) * self.actual_ds_factor, 
+                               (tx_xy_pix[0] - c) * self.actual_ds_factor))
                 d = np.clip(d, 0, len(pl_dB) - 1)
                 UMa[r, c] = -pl_dB[d]  # 轉成 path gain (dB)
         
@@ -135,8 +153,8 @@ class DataProcessor:
         
         # 簡單的對數距離模型: PL = 20*log10(d) + 20*log10(f) + 32.4
         Y, X = np.mgrid[0:self.resolution, 0:self.resolution]
-        distance_m = np.hypot((X - tx_xy_pix[0]) * self.ds_factor, 
-                             (Y - tx_xy_pix[1]) * self.ds_factor)
+        distance_m = np.hypot((X - tx_xy_pix[0]) * self.actual_ds_factor, 
+                             (Y - tx_xy_pix[1]) * self.actual_ds_factor)
         distance_m = np.clip(distance_m, 1.0, None)  # 避免除零
         
         frequency_ghz = self.config.get('uma_prior', {}).get('frequency', 3.65)
@@ -207,7 +225,18 @@ class DataProcessor:
         if not gt_path.exists():
             raise FileNotFoundError(f"Ground Truth 不存在: {gt_path}")
         
-        S_full = np.load(gt_path).astype(np.float32)
+        S_full_raw = np.load(gt_path).astype(np.float32)
+        
+        # 確保 Ground Truth 與其他數據大小一致
+        if S_full_raw.shape[0] == self.resolution:
+            S_full = S_full_raw
+        else:
+            # 需要下採樣 Ground Truth
+            gt_ds_factor = S_full_raw.shape[0] // self.resolution
+            S_full = S_full_raw[::gt_ds_factor, ::gt_ds_factor]
+            self.logger.info(f"Ground Truth 已下採樣: {S_full_raw.shape} -> {S_full.shape}")
+        
+        self.logger.info(f"Ground Truth: {S_full.shape}, 範圍: {S_full.min():.2f}~{S_full.max():.2f} dBm")
         
         # 5. 標準化建物數據
         Bz = self.normalize_building_data(B)

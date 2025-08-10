@@ -15,8 +15,8 @@ import logging
 import matplotlib.pyplot as plt
 from typing import Dict, Optional, Tuple
 
-# 添加 geo2sigmap 到路徑
-project_root = Path(__file__).parent.parent.parent / "geo2sigmap" / "src"
+# 添加本地 scene_generation 到路徑
+project_root = Path(__file__).parent.parent
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
@@ -24,6 +24,8 @@ try:
     from scene_generation.unet.unet_model_rt import UNet
 except ImportError as e:
     logging.error(f"無法導入 UNet: {e}")
+    logging.error(f"項目根目錄: {project_root}")
+    logging.error(f"Python 路徑: {sys.path[:3]}")
     UNet = None
 
 
